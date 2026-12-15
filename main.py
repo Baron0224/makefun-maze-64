@@ -27,10 +27,14 @@ def solve_one(grid, R, C, s, e):
     n = R * C
     da = array('i', [-1]) * n
     db = array('i', [-1]) * n
-    for i, ch in enumerate(grid):
-        if ch == 35:  # '#'
-            da[i] = -2
-            db[i] = -2
+    # Mark walls with bytes.find in a loop over wall positions
+    # only: mazes are mostly open, so this touches far fewer
+    # cells than enumerating the whole grid.
+    pos = grid.find(35)
+    while pos >= 0:
+        da[pos] = -2
+        db[pos] = -2
+        pos = grid.find(35, pos + 1)
     da[s] = 0
     db[e] = 0
     fa = [s]
